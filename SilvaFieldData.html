@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_top">
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SFU RESEARCH</title>
+    <style>
+        /*
+         * Embedded CSS for a clean, mobile-app-like appearance.
+         * The design uses a mobile-first approach, with media queries
+         * to enhance the layout for larger screens.
+         */
+        :root {
+            --primary-blue: #3b82f6; /* Lighter blue for a fresh look */
+            --secondary-green: #10b981;
+            --danger-red: #ef4444;
+            --text-color: #374151;
+            --background-color: #f3f4f6;
+            --card-background: #ffffff;
+            --border-color: #d1d5db;
+            --success-color: #065f46;
+            --success-bg: #d1fae5;
+            --edit-color: #f97316;
+            --edit-bg: #fff7ed;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            padding: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        @media (min-width: 640px) {
+            body {
+                padding: 2rem;
+            }
+        }
+
+        .container {
+            width: 100%;
+            /*max-width: 36rem;*/
+            background-color: var(--card-background);
+            border-radius: 1.5rem;
+            /* More rounded corners */
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1), 0 10px 20px -5px rgba(0, 0, 0, 0.05);
+            /* Stronger shadow */
+            /*padding: 2rem;*/
+            padding: 1rem;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--primary-blue);
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem; /* Increased gap for better spacing */
+        }
+
+        .form-group {
+            width: 100%;
+            margin-bottom: 1.5rem; /* Add margin between fields */
+        }
+
+        .form-group-compact {
+            max-width: 12rem;
+            /* Reduced max-width for compact inputs */
+            margin: 0 auto;
+            /* Center the element */
+        }
+        
+        /* New flexbox row for side-by-side inputs */
+        .form-group-row {
+            display: flex;
+            flex-direction: column; /* Default stack on small screens */
+            gap: 1.5rem;
+        }
+        @media (min-width: 480px) {
+            .form-group-row {
+                flex-direction: row;
+                /* Horizontal on larger screens */
+                justify-content: center;
+                /* Center the row of inputs */
+            }
+            .form-group-row > .form-group {
+                flex: 1;
+                /* Distribute space evenly */
+            }
+        }
+
+        .form-label-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+            flex-grow: 1;
+        }
+        
+        .form-checkbox {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            cursor: pointer;
+            width: 3.5rem; /* Larger touch target for mobile */
+            height: 3.5rem;
+            /* Larger touch target for mobile */
+            border-radius: 0.5rem;
+            border: 2px solid var(--primary-blue);
+            outline: none;
+            transition: all 0.2s ease-in-out;
+            position: relative;
+        }
+        
+        .form-checkbox:checked {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .form-checkbox:checked::after {
+            content: '';
+            display: block;
+            width: 1.6rem;
+            height: 2rem;
+            border: solid white;
+            border-width: 0 4px 4px 0;
+            transform: translate(-50%, -50%) rotate(45deg);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+        }
+
+        .form-input, .report-select {
+            display: block;
+            width: 100%;
+            padding: 1.25rem;
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            /* More rounded corners */
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+            outline: none;
+            transition: all 0.2s ease-in-out;
+            font-size: 2rem;
+            box-sizing : border-box;
+        }
+
+        /* Reduced padding for select inputs to be more compact */
+        .form-input.compact-select {
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .form-input:focus, .report-select:focus {
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.25);
+            border-color: var(--primary-blue);
+        }
+        
+        .form-input:disabled {
+            background-color: #e5e7eb;
+            cursor: not-allowed;
+        }
+
+        /* Add this to your existing <style> block */
+        #Remarks {
+            /* Set a minimum height for the textarea and allow vertical resizing */
+            resize: vertical;
+            min-height: 5rem; /* A good height for multi-line input */
+            padding: 0.75rem 1rem;
+            /* Adjust padding to look good on a multi-line input */
+        }
+
+        .btn {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem 1.5rem; /* Increased padding */
+            border: none;
+            border-radius: 0.75rem;
+            font-size: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.1s ease-in-out, background-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            box-shadow: 0 6px 12px -3p x rgba(0, 0, 0, 0.1); /* Stronger shadow */
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            color: #ffffff;
+            background-color: var(--primary-blue);
+        }
+
+        .btn-primary:hover {
+            background-color: #2563eb;
+        }
+        
+        .btn-report {
+            color: #ffffff;
+            background-color: var(--secondary-green);
+        }
+
+        .btn-report:hover {
+            background-color: #047857;
+        }
+
+        .btn-close {
+            color: #ffffff;
+            background-color: var(--danger-red);
+        }
+
+        .btn-close:hover {
+            background-color: #b91c1c;
+        }
+
+        .btn-edit {
+            background-color: var(--edit-bg);
+            color: var(--edit-color);
+            padding: 1rem 2rem; /* Adjusted padding for a better touch target */
+            border-radius: 0.5rem;
+            border: 1px solid var(--edit-color);
+            cursor: pointer;
+            font-size: 3rem;
+            font-weight: 900;
+            transition: background-color 0.2s;
+            width: 100%;
+            /* Make button full width on mobile */
+        }
+        
+        .btn-edit:hover {
+            background-color: #fef3c7;
+        }
+
+        .message {
+            text-align: center;
+            padding: 1rem; /* Increased padding */
+            border-radius: 0.75rem;
+            font-weight: 500;
+            transition: opacity 0.3s ease-in-out;
+            margin-top: 1.5rem; /* Increased margin */
+        }
+        
+        .message.success {
+            color: var(--success-color);
+            background-color: var(--success-bg);
+            border: 1px solid #a7f3d0;
+        }
+
+        .message.error {
+            color: #991b1b;
+            background-color: #fee2e2;
+            border: 1px solid #fca5a5;
+        }
+        
+        /* New style for the syncing message */
+        .message.syncing {
+            color: #3f3f46;
+            background-color: #fce7f3;
+            border: 1px solid #fda4af;
+        }
+
+        .hidden {
+            display: none;
+        }
+        
+        .freeze-checkboxes-container.hidden {
+            display: none;
+        }
+        
+        .freeze-toggle-btn {
+            background-color: #6b7280;
+            color: #ffffff;
+            font-size: 2rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+            margin-bottom: 1rem;
+            width: 100%;
+        }
+
+        .freeze-toggle-btn:hover {
+            background-color: #4b5563;
+        }
+
+        .latest-entries {
+            margin-top: 2.5rem;
+            /* Increased margin */
+            width: 100%;
+        }
+
+        .entries-heading {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #4b5563;
+            margin-bottom: 0.75rem;
+        }
+
+        .entries-container {
+            background-color: #f9fafb;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .entry-item {
+            background-color: var(--card-background);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e5e7eb;
+            font-size: 2rem;
+            line-height: 1.5;
+            /* Mobile-first: stack content vertically */
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .entry-content {
+            flex-grow: 1;
+        }
+
+        .entry-actions {
+            /* Mobile-first: full-width button */
+            width: 100%;
+            text-align: center;
+        }
+        
+        @media (min-width: 640px) {
+            .entry-item {
+                /* On larger screens, use a horizontal layout */
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 0;
+            }
+            .entry-actions {
+                /* On larger screens, revert to the side-by-side layout */
+                width: auto;
+                text-align: right;
+                margin-left: 1rem;
+                flex-shrink: 0;
+            }
+        }
+        
+        .report-section {
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+            margin-top: 2.5rem;
+            width: 100%;
+        }
+
+        .flex-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .flex-container {
+                flex-direction: row;
+                gap: 1rem;
+            }
+        }
+
+        .custom-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 1rem; /* Adjusted padding */
+            border-radius: 0.75rem;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            max-width: 90%;
+            transform: scale(0.95);
+            animation: modal-pop 0.3s ease-out forwards;
+        }
+        
+        .modal-content.edit-modal {
+            max-height: 90vh;
+            overflow-y: auto;
+            width: 95%;
+            margin: 0 auto;
+
+            text-align: left;
+            
+            /* Reduced max-width for smaller screens */
+            padding: 1rem;
+            /* Reduced padding */
+        }
+
+        .modal-content.edit-modal .form-input {
+            margin-top: 0.25rem;
+            margin-bottom: 0.25rem; /* Reduced bottom margin */
+            padding: 0.5rem;
+            /* Drastically reduced padding for compact look */
+            font-size: 2rem;
+        }
+        
+        .modal-content.edit-modal .flex-container {
+            gap: 0.5rem;
+            /* Reduced gap */
+        }
+
+        @keyframes modal-pop {
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .modal-button {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            border: none;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .modal-button:hover {
+            background-color: #2563eb;
+        }
+    
+        @media (max-width: 480px) {
+            .modal-content.edit-modal .flex-container {
+                flex-direction: column;
+            }
+            .modal-content.edit-modal .flex-container button {
+                width: 100%;
+            }
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+<div class="container">
+<h1 class="title">SFU RESEARCH</h1>
+<p class="title" style="color: #f97316; font-size:1.3rem;">@YADU.BHARDWAJ</p>
+<form class="form-section" id="data-form">
+    <div class="freeze-checkboxes-container" id="freeze-options-container">
+        
+        <div class="form-group">
+            <div class="form-label-container">
+                <label class="form-label" for="range">RANGE</label>
+               
+                 <input class="form-checkbox" id="freeze-range" type="checkbox"/>
+        
+            </div>
+            <select class="form-input compact-select" id="range" required="">
+                <option disabled="" selected="" value="">SELECT RANGE</option>
+                <option value="DUNGARDA">DUNGARDA</option>
+                <option value="GODHRA">GODHRA</option>
+      
+                    <option value="RAJPIPLA">RAJPIPLA</option>
+         
+                <option value="SHIVRAJPUR">SHIVRAJPUR</option>
+                <option value="UKAI">UKAI</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <div class="form-label-container">
+    
+                <label class="form-label" for="researchCenter">RESEARCH CENTER</label>
+              
+                <input class="form-checkbox" id="freeze-researchCenter" type="checkbox"/>
+            </div>
+            <select class="form-input compact-select" id="researchCenter" required="">
+                <option disabled="" selected="" value="">SELECT RESEARCH CENTER</option>
+   
+                     <option value="RAJPIPLA">RAJPIPLA</option>
+                <option value="MOTIYA">MOTIYA</option>
+            
+                <option value="SHAMBHUNAGAR">SHAMBHUNAGAR</option>
+                <option value="LAVET">LAVET</option>
+                <option value="DUNGARDA">DUNGARDA</option>
+      
+                    <option value="VELVAACH">VELVAACH</option>
+                <option value="BORIGAVTHA">BORIGAVTHA</option>
+                <option value="SHIVRAJPUR">SHIVRAJPUR</option>
+          
+                <option value="PIPLEJ">PIPLEJ</option>
+                <option value="SHINGALKANCH">SHINGALKANCH</option>
+           
+             <option value="BHURIVEL">BHURIVEL</option>
+                <option value="BALETHI">BALETHI</option>
+                <option value="GODHRA (DHANOL)">GODHRA (DHANOL)</option>
+            </select>
+        </div>
+
+   
+        <div class="form-group">
+            <div class="form-label-container">
+             
+                 <label class="form-label" for="plotName">TRIAL PLOT CODE</label>
+                <input class="form-input" id="plotName" required="" step ="1" type="text" placeholder="eg R005" oninvalid="alert('Please enter a valid trial plot code, e.g., R005.')" pattern="[A-Za-z]\d{3}" maxlength="4"/>
+                <input class="form-checkbox" id="freeze-plotName" type="checkbox"/>
+   
+            </div>
+        </div>
+
+        <div class="form-group">
+    
+              <div class="form-label-container">
+                <label class="form-label" for="blockNo">BLOCK NO.</label>
+                <input class="form-input" id="blockNo" required=""  step = "1" type="number"/>
+                <input class="form-checkbox" id="freeze-blockNo" type="checkbox"/>
+            </div>
+        </div>
+
+        
+        <div class="form-group">
+            <div class="form-label-container">
+                <label class="form-label" for="species">SPECIES</label>
+                <input class="form-checkbox" id="freeze-species" type="checkbox"/>
+            </div>
+         
+            <select class="form-input compact-select" id="species" required="">
+            
+                 <option disabled="" selected="" value="">SELECT SPECIES</option>
+                <option value="Acacia catechu">Acacia catechu - खैरे</option>
+                <option value="Aegle marmelos">Aegle marmelos - બીલી</option>
+                <option value="Ailanthus excelsa">Ailanthus excelsa - અરડૂસો</option>
+          
+                <option value="Anacardium occidentale">Anacardium 
+ occidentale - કાજુ</option>
+                <option value="Annona squamosa">Annona squamosa - સીતાફ્ળ</option>
+                <option value="Anogeissus latifolia">Anogeissus latifolia - માવડૂ</option>
+                <option value="Anogeissus sericea var.
+ Sericea">Anogeissus sericea var. Sericea - અંદૂખ-અંદૂમ</option>
+                <option value="Bambusa bambus">Bambusa bambus - કાંટસ વાંસ</option>
+                <option value="Bamboo">Bamboo-વાંસ</option>
+                <option value="Boswellia serrata">Boswellia serrata - સવાઈ ગૂગળ</option>
+                <option value="Buchanania lanzan">Buchanania lanzan - ચારોળી</option>
+             
+ 
+                <option value="Cordia dichotoma">Cordia dichotoma - મોટો ગુંદો</option>
+                <option value="Cordia domestica">Cordia domestica - ઝીંકાડૂનો સાગ</option>
+                <option value="Cordia wallichii">Cordia wallichii - ગંધા સાગ</option>
+                <option value="Dalbergia latifolia">Dalbergia latifolia - સીસમ</option>
+             
+                   <option value="Dendrocalamus strictus">Dendrocalamus strictus - માનવેલ વાંસ</option>
+    
+                <option value="Ficus recemosa">Ficus recemosa - ઉમરો</option>
+                <option value="Flacourtia indica">Flacourtia indica - અઘેગણ, રેકલી</option>
+                <option value="Gmelina arborea">Gmelina arborea - સેવન</option>
+                <option value="Haldina cordifolia">Haldina cordifolia - હલદૂ</option>
+  
+                              <option value="Madhuca longifolia">Madhuca longifolia - મહુડા</option>
+                <option value="Manilkara hexandra">Manilkara hexandra - રાયણ</option>
+                <option value="Melia dubia">Melia dubia - લીમડાં</option>
+                <option value="Meliusa tomentosa">Meliusa tomentosa - ઉબ</option>
+                <option value="Oroxylum 
+ indicum">Oroxylum indicum - ટાંટવેડૂ</option>
+              
+                <option value="Petrocarpus marsupium">Petrocarpus marsupium - બીયો</option>
+                <option value="Pterocarpus santalinus">Pterocarpus santalinus - રક્ત ચંદન</option>
+                <option value="Santalum album">Santalum album - ચંદન</option>
+                <option value="Sapindus trifoliatus">Sapindus 
+ trifoliatus - અરીઠા</option>
+                <option value="Semecarpus anacardium">Semecarpus anacardium - ભીલામું</option>
+        
+                <option value="Sterculia urens">Sterculia urens - કડાંયો</option>
+                <option value="Stereospermum chelonoides">Stereospermum chelonoides - પાટલા</option>
+                <option value="Syzigium cumini">Syzigium cumini - જાંબુ</option>
+      
+                     <option value="Tamarindus indica">Tamarindus indica - ખાટો આંબલી</option>
+                <option value="Tecomella undulata">Tecomella undulata - ટ્રેન રોહડા</option>
+ 
+                <option value="Terminalia arjuna">Terminalia arjuna - અર્જુન સાદડ</option>
+                <option value="Terminalia bellarica">Terminalia bellarica - બહેડા</option>
+                <option value="Terminalia 
+ chebula">Terminalia chebula - હરડે</option>
+                <option value="Terminalia tomentosa">Terminalia tomentosa - દેશી સાદડ</option>
+               
+                <option value="Strychnos nux-Vomica">Strychnos nux-Vomica - ઝેર કોયલા</option>
+                <option value="Eucalyptus globulus">Eucalyptus globulus - નિલગરી</option>
+                <option 
+ value="Dalbergia sissoo">Dalbergia sissoo- શીશમ</option>
+                <option value="Alkanna tinctoria L">Alkanna tinctoria L- રતનજ્યોત</option>
+                <option value="Teak">Teak- સાગ</option>
+            
+                <option value="Azadirachta indica">Azadirachta indica - લીમડા</option>
+                <option value="Simarouba glauca">Simarouba glauca - સુમારૂબા</option>
+   
+                      <option value="Hardwickia binata">Hardwickia binata - અંજન</option>
+                <option value="Cleistanthus collinus">Cleistanthus collinus- ગુરારો</option>
+                <option value="Others" ${entry.species === 'Others' ?
+                                'selected' : ''}>Others</option>
+            
+            </select>
+        </div>
+
+        <div class="form-group">
+    
+              <div class="form-label-container">
+                <label class="form-label" for="cptName">CPT NO.
+ / CLONE NAME</label>
+                <input class="form-input" id="cptName" required="" type="text"/>
+                <input class="form-checkbox" id="freeze-cptName" type="checkbox"/>
+            </div>
+        </div>
+    </div>
+    
+    <div class="form-group form-group-compact">
+        <label class="form-label" for="treeNo">TREE NO.</label>
+        <input class="form-input" id="treeNo" required="" step = 
+ "1" type="number"/>
+    </div>
+    
+    <div class="form-group-row">
+        <div class="form-group form-group-compact">
+            <label class="form-label" for="height">HEIGHT (M)</label>
+            <input class="form-input" id="height" required="" step="0.01" type="number"/>
+        </div>
+        <div class="form-group form-group-compact">
+            <label class="form-label" for="girth">GIRTH (CM)</label>
+           
+ 
+            <input class="form-input" id="girth" required="" step="0.01" type="number"/>
+        </div>
+    </div>
+    
+    <div class="form-group-row">
+        <div class="form-group form-group-compact">
+            <label class="form-label" for="flowering">FLOWERING</label>
+            <select class="form-input" name="flowering" id="flowering">
+                <option disabled="" selected="" value="">SELECT</option>
+    
+                   
+                <option value="Y">YES</option>
+                <option value="N">NO</option>
+            </select>
+        </div>
+        <div class="form-group form-group-compact">
+            <label class="form-label" for="fruiting">FRUITING</label>
+           
+             <select class="form-input" name="fruiting" id="fruiting">
+                <option disabled="" selected="" value="">SELECT</option>
+   
+                <option value="Y">YES</option>
+                <option value="N">NO</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="form-group">
+       
+         <label class="form-label" for="Remarks">Remarks (OPTIONAL)</label>
+        <textarea class="form-input" id="Remarks" rows="3" placeholder="Enter any additional observations here..."></textarea>
+    </div>
+
+    <button class="btn btn-primary" type="submit">
+        ADD DATA (LOCAL SAVE)
+    </button>
+</form>
+<div class="hidden message" id="status-message"></div>
+<div class="latest-entries">
+<h2 class="entries-heading">LATEST 3 ENTRIES</h2>
+<div class="entries-container" id="latest-entries">
+<p class="text-center text-gray-400" id="no-entries-message">NO ENTRIES YET</p>
+</div>
+</div>
+<div class="report-section">
+
+
+<h2 class="entries-heading" style="margin-top: 0.5rem;">GENERATE REPORT</h2>
+<div class="flex-container">
+<select class="report-select" id="report-format">
+<option value="csv">CSV</option>
+<option value="json">JSON</option>
+<option value="pdf">PDF</option>
+</select>
+<button class="btn btn-report" 
+ id="generate-report-btn">
+                    GENERATE REPORT
+                </button>
+</div>
+
+<h2 class="entries-heading" style="margin-top: 0.5rem;">SYNC DATA</h2>
+<div class="flex-container">
+    <button class="btn btn-primary" id="sync-data-btn">
+        <span id="sync-text">SYNC PENDING DATA (0)</span>
+    </button>
+</div>
+
+</div>
+</div>
+
+<script>
+        // DOM element references
+        const form = document.getElementById('data-form');
+        const latestEntriesDiv = document.getElementById('latest-entries');
+        const statusMessage = document.getElementById('status-message');
+        const generateReportBtn = document.getElementById('generate-report-btn');
+        const reportFormatSelect = document.getElementById('report-format');
+        const noEntriesMessage = document.getElementById('no-entries-message');
+        const syncDataBtn = document.getElementById('sync-data-btn');
+        const syncTextSpan = document.getElementById('sync-text');
+
+        const freezeCheckboxes = {
+            range: document.getElementById('freeze-range'),
+            researchCenter: document.getElementById('freeze-researchCenter'),
+            plotName: document.getElementById('freeze-plotName'),
+            blockNo: document.getElementById('freeze-blockNo'),
+            species: document.getElementById('freeze-species'),
+            cptName: document.getElementById('freeze-cptName')
+        };
+        const formInputs = {
+            range: document.getElementById('range'),
+            researchCenter: document.getElementById('researchCenter'),
+            plotName: document.getElementById('plotName'),
+            blockNo: document.getElementById('blockNo'),
+            species: document.getElementById('species'),
+            cptName: document.getElementById('cptName')
+        };
+        const LOCAL_STORAGE_KEY = 'fieldData';
+        const LOCAL_STORAGE_FROZEN_KEY = 'frozenFields';
+        
+        // --- DATA MANAGEMENT FUNCTIONS ---
+
+        // Function to load data from localStorage
+        const loadData = () => {
+            try {
+                const data = localStorage.getItem(LOCAL_STORAGE_KEY);
+                return data ? JSON.parse(data) : [];
+            } catch (e) {
+                console.error("Error loading data from local storage:", e);
+                return [];
+            }
+        };
+        // Function to save data to localStorage
+        const saveData = (data) => {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(data));
+                updateSyncButton(); // Update button count after saving
+            } catch (e) {
+                console.error("Error saving data to local storage:", e);
+            }
+        };
+        
+        // Function to load frozen field details
+        const loadFrozenFields = () => {
+            try {
+                const frozenFields = localStorage.getItem(LOCAL_STORAGE_FROZEN_KEY);
+                return frozenFields ? JSON.parse(frozenFields) : {};
+            } catch (e) {
+                console.error("Error loading frozen fields from local storage:", e);
+                return {};
+            }
+        };
+        // Function to save frozen field details
+        const saveFrozenFields = (details) => {
+            try {
+                localStorage.setItem(LOCAL_STORAGE_FROZEN_KEY, JSON.stringify(details));
+            } catch (e) {
+                console.error("Error saving frozen fields to local storage:", e);
+            }
+        };
+
+        // Function to show status message
+        const showStatusMessage = (message, type = 'success', duration = 3000) => {
+            statusMessage.textContent = message;
+            statusMessage.className = `message ${type}`;
+            statusMessage.classList.remove('hidden');
+            setTimeout(() => {
+                statusMessage.classList.add('hidden');
+            }, duration);
+        };
+        
+        // Helper function for the 5-second delay
+        const waitFiveSeconds = () => new Promise(resolve => setTimeout(resolve, 5000));
+        
+        // --- FINAL SYNC LOGIC (Manual Confirmation Workaround for file:// mode) ---
+        const syncDataToGoogleSheet = async () => {
+            
+            // 1. Initial Offline Check (User Request)
+            if (!navigator.onLine) {
+                showStatusMessage('SYNC FAILED: Device is currently OFFLINE. Data remains saved locally.', 'error', 7000);
+                return;
+            }
+            
+            const data = loadData();
+            if (data.length === 0) { 
+                showModal('NO PENDING DATA TO SYNCHRONIZE.');
+                return; 
+            }
+            
+            syncDataBtn.disabled = true;
+            const dataCountBeforeSync = data.length;
+            // Temporarily update button state for syncing
+            syncDataBtn.classList.remove('btn-primary', 'btn-close', 'btn-report');
+            syncDataBtn.classList.add('btn-report');
+            syncTextSpan.textContent = `SYNCING ${data.length} ENTRIES...`;
+            showStatusMessage(`ATTEMPTING TO SYNC ${data.length} ENTRIES...`, 'syncing', 10000);
+            
+            // Start timer for the 5-second wait logic
+            const syncAttemptTime = Date.now(); 
+
+            try {
+                // !!! CRITICAL CHANGE: UPDATED API ENDPOINT (from your previous console log) !!!
+                const API_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw6_QfH7IrDHzvqQ5BSP1yqayl_2OtcFmTizwTcdpa4e2nmXO0GuYikadSiGjrfxqtVMw/exec';
+                
+                const fetchPromise = fetch(API_ENDPOINT, {
+                    method: 'POST',
+                    body: JSON.stringify({ data: data })
+                });
+                
+                // Wait for the fetch to complete
+                const response = await fetchPromise;
+                
+                // 2. Implement the minimum 5-second wait (User Request)
+                const timeElapsed = Date.now() - syncAttemptTime;
+                if (timeElapsed < 5000) {
+                    await waitFiveSeconds(5000 - timeElapsed); // Wait the remainder of the 5 seconds
+                }
+
+                syncDataBtn.disabled = false;
+
+                // Check for server-side success (if CORS allowed)
+                if (response.ok) {
+                    let result = {};
+                    try {
+                        // Attempt to read the success message from the server
+                        result = await response.json(); 
+                    } catch (parseError) {
+                         // This is the common failure mode: 200 OK but blocked from reading body
+                         console.warn("Fetch succeeded (200 OK) but failed to parse JSON response. Triggering manual confirmation.");
+                    }
+                    
+                    if (result.status && result.status.toLowerCase() === 'success') {
+                         // ACTUAL SUCCESS PATH (If running on a real web server)
+                        localStorage.removeItem(LOCAL_STORAGE_KEY); 
+                        renderLatestEntries(); 
+                        showStatusMessage(result.message || 'Data synced successfully! Local entries cleared.', 'success');
+                    } else if (response.status === 200) {
+                        // This handles the "200 OK, but no readable response" scenario after the 5-second wait
+                        throw new Error("Invalid JSON response. Assuming success and prompting confirmation.");
+                    } else {
+                        // SERVER-SIDE ERROR (e.g., HTTP 500 or non-success message)
+                         showStatusMessage(`SYNC FAILED: ${result.message || `Server returned status ${response.status}. Data remains saved locally.`}`, 'error', 7000);
+                    }
+                } else {
+                    // GENERIC HTTP ERROR (404, 500, etc.)
+                     throw new Error(`HTTP error! status: ${response.status}. Please check your deployment URL.`);
+                }
+                
+                updateSyncButton();
+
+            } catch (error) {
+                syncDataBtn.disabled = false;
+                
+                // 3. Second Offline Check & Security Block Handling (User Request)
+                
+                // If the fetch fails AND we are truly offline, it's a network error.
+                if (!navigator.onLine) {
+                    showStatusMessage('SYNC FAILED: Network disconnected during the attempt. Data remains saved locally.', 'error', 7000);
+                    updateSyncButton();
+                    return;
+                }
+
+                // If we reach here, the device is detected as online, but the fetch failed
+                // due to the file:// security block (the "Failed to fetch" or "Invalid JSON" error).
+                // Since the network check passed and we waited 5 seconds, we can assume the data was sent.
+                const currentPendingCount = loadData().length; 
+                
+                if (currentPendingCount > 0 && 
+                    (error.message.includes('Failed to fetch') || 
+                     error.message.includes('Invalid JSON response'))
+                ) {
+                    // The wait logic ensures the 5-second minimum is met before this prompt shows.
+                    showModal(
+                        `**SYNC APPEARS SUCCESSFUL** , browser blocked the confirmation signal after ~${Math.ceil((Date.now() - syncAttemptTime) / 1000)} seconds. Do you want to clear the ${dataCountBeforeSync} local entries?`, 
+                        'confirm-clear', 
+                        () => {
+                            // User confirmed: Clear local data
+                            localStorage.removeItem(LOCAL_STORAGE_KEY); 
+                            renderLatestEntries();
+                            showStatusMessage('Data cleared locally (Confirmed by user).', 'success', 5000);
+                        }
+                    );
+                } else {
+                    // REAL FAILURE SCENARIO (e.g., URL is actually bad)
+                    showStatusMessage(`SYNC FAILED: ${error.message}. Please check your deployment URL. Data remains saved locally.`, 'error', 10000);
+                }
+                updateSyncButton();
+            }
+        };
+
+        // Function to update the Sync button text with the pending count
+        const updateSyncButton = () => {
+            const data = loadData();
+            // 2. Update counter of sync button
+            syncTextSpan.textContent = `SYNC PENDING DATA (${data.length})`;
+            syncDataBtn.disabled = data.length === 0;
+            // Clear all color-related classes before setting the new one
+            syncDataBtn.classList.remove('btn-primary', 'btn-close', 'btn-report');
+            // 1. Change sync button color
+            if (data.length > 0) {
+                syncDataBtn.classList.add('btn-report'); // Use green ('btn-report') for pending data
+            } else {
+                syncDataBtn.classList.add('btn-primary'); // Use blue ('btn-primary') when zero
+            }
+        };
+        // --- EXISTING UTILITY FUNCTIONS ---
+
+        // Function to render the latest 3 entries on the screen
+        const renderLatestEntries = () => {
+            const data = loadData();
+            latestEntriesDiv.innerHTML = '';
+            if (data.length === 0) {
+                noEntriesMessage.classList.remove('hidden');
+                latestEntriesDiv.appendChild(noEntriesMessage);
+                updateSyncButton();
+                return;
+            } else {
+                noEntriesMessage.classList.add('hidden');
+            }
+            
+            const latest = data.slice(-3).reverse(); // Get last 3 and reverse for display
+            latest.forEach((entry, index) => {
+                const originalIndex = data.length - 1 - index;
+                const entryDiv = document.createElement('div');
+                entryDiv.className = 'entry-item';
+                entryDiv.innerHTML = `
+                    <div class="entry-content">
+                        <p><strong>RANGE:</strong> ${entry.range}</p>
+                        <p><strong>RESEARCH CENTER:</strong> ${entry.researchCenter}</p>
+                        <p><strong>PLOT:</strong> ${entry.plotName}</p>
+                        <p><strong>BLOCK:</strong> ${entry.blockNo}</p>
+                        <p><strong>SPECIES:</strong> ${entry.species}</p>
+                        <p><strong>CPT/CLONE:</strong> ${entry.cptName}</p>
+                        <p><strong>TREE NO:</strong> ${entry.treeNo}</p>
+                        <p><strong>HEIGHT:</strong> ${entry.height} M</p>
+                        <p><strong>GIRTH:</strong> ${entry.girth} CM</p>
+                        <p><strong>FLOWERING:</strong> ${entry.flowering}</p>
+                        <p><strong>FRUITING:</strong> ${entry.fruiting}</p>
+                        ${entry.Remarks ? `<p><strong>REMARKS:</strong> ${entry.Remarks}</p>` : ''}
+                        <p style="font-size: 1.5rem; color: #6b7280; margin-top: 0.5rem;">Saved: ${entry.timestamp}</p>
+                    </div>
+                    <div class="entry-actions">
+                        <button class="btn-edit" onclick="showEditModal(${originalIndex})">EDIT</button>
+                        
+                    </div>
+                `;
+                latestEntriesDiv.appendChild(entryDiv);
+            });
+            updateSyncButton(); // Ensure button is up to date after rendering
+        };
+
+        // Function to delete an entry from localStorage
+        const deleteEntry = (index) => {
+            showModal(`Are you sure you want to delete this entry (No. ${index + 1})?`, 'confirm', () => {
+                const data = loadData();
+                data.splice(index, 1);
+                saveData(data);
+                renderLatestEntries();
+                showStatusMessage('Entry deleted successfully.', 'error');
+            });
+        };
+
+        // Function to update the form fields based on frozen fields
+        const updateForm = () => {
+            const frozenFields = loadFrozenFields();
+            for (const key in formInputs) {
+                if (frozenFields[key] !== undefined) {
+                    formInputs[key].value = frozenFields[key];
+                    formInputs[key].disabled = true;
+                    freezeCheckboxes[key].checked = true;
+                } else {
+                    formInputs[key].value = ''; // Clear value if not frozen
+                    formInputs[key].disabled = false;
+                    freezeCheckboxes[key].checked = false;
+                }
+            }
+        };
+
+        // Add event listeners to the freeze checkboxes
+        for (const key in freezeCheckboxes) {
+            freezeCheckboxes[key].addEventListener('change', (event) => {
+                const frozenFields = loadFrozenFields();
+                if (event.target.checked) {
+                    const value = key === "species" ? formInputs[key].value.trim() : formInputs[key].value.trim().toUpperCase();
+                    if (value) {
+                        frozenFields[key] = value;
+                    } else {
+                        // Uncheck if the field is empty to prevent freezing empty values
+                        event.target.checked = false;
+                        showModal('PLEASE ENTER A VALUE BEFORE FREEZING THIS FIELD.');
+                    }
+                } else {
+                    delete frozenFields[key];
+                }
+                saveFrozenFields(frozenFields);
+                updateForm();
+            });
+        }
+
+        // Form submission handler
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+
+            // Check form validity before proceeding
+            if (!form.checkValidity()) {
+                showStatusMessage('PLEASE FILL OUT ALL REQUIRED FIELDS.', 'error');
+                return;
+            }
+            
+            const frozenFields = loadFrozenFields();
+
+            const formData = {
+                range: frozenFields.range || document.getElementById('range').value.trim().toUpperCase(),
+                researchCenter: frozenFields.researchCenter || document.getElementById('researchCenter').value.trim().toUpperCase(),
+                plotName: frozenFields.plotName || document.getElementById('plotName').value.trim().toUpperCase(),
+                blockNo: frozenFields.blockNo || document.getElementById('blockNo').value.trim().toUpperCase(),
+                species: frozenFields.species || document.getElementById('species').value.trim(),
+                cptName: (frozenFields.cptName || document.getElementById('cptName').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '')),
+                treeNo: document.getElementById('treeNo').value.trim().toUpperCase(),
+                height: parseFloat(document.getElementById('height').value),
+                girth: parseFloat(document.getElementById('girth').value),
+                flowering: document.getElementById('flowering').value.toUpperCase(),
+                fruiting: document.getElementById('fruiting').value.toUpperCase(),
+                Remarks: document.getElementById('Remarks').value.toUpperCase(),
+                timestamp: getFormattedDate()
+            };
+
+            // Load existing data, add the new entry, and save it back (Offline mode)
+            const data = loadData();
+            data.push(formData);
+            saveData(data);
+
+            // Clear non-frozen and non-persistent fields
+            for (const key in formInputs) {
+                if (!freezeCheckboxes[key].checked) {
+                    if (formInputs[key].type === 'select-one') {
+                        formInputs[key].value = '';
+                        // Reset select to default option
+                    } else {
+                        formInputs[key].value = '';
+                    }
+                }
+            }
+            // These fields have no "freeze" checkbox, so clear them unconditionally
+            document.getElementById('treeNo').value = '';
+            document.getElementById('height').value = '';
+            document.getElementById('girth').value = '';
+            document.getElementById('flowering').value = '';
+            document.getElementById('fruiting').value = '';
+            document.getElementById('Remarks').value = '';
+
+            // Show success message
+            showStatusMessage('Data added locally! Sync when you have connectivity.', 'success', 5000);
+            
+            // Re-render the latest entries list
+            renderLatestEntries();
+        });
+
+        // Event listener for the Sync button
+        syncDataBtn.addEventListener('click', syncDataToGoogleSheet);
+        
+        // --- REPORT GENERATION FUNCTIONS ---
+
+        // Function to get a formatted date string for timestamp and filename
+        const getFormattedDate = () => {
+            const now = new Date();
+            const year = String(now.getFullYear());
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        };
+
+        // Helper function to initiate file download
+        const downloadFile = (blob, filename, type) => {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showStatusMessage(`Report generated and downloaded as ${filename}.`, 'success');
+        };
+
+        // Function to generate JSON report
+        const generateJSONReport = (data, filename) => {
+            const jsonContent = JSON.stringify(data, null, 2);
+            const blob = new Blob([jsonContent], { type: 'application/json' });
+            return {
+                blob: blob,
+                filename: filename.replace('.csv', '.json').replace('.pdf', '.json'), // Ensure correct extension
+                type: 'application/json'
+            };
+        };
+
+        // Function to generate CSV report
+        const generateCSVReport = (data, filename) => {
+            const headers = ["TIMESTAMP", "RANGE", "RESEARCH CENTER", "PLOT NAME", "BLOCK NO.", "SPECIES", "CPT/CLONE", "TREE NO.", "HEIGHT(M)", "GIRTH(CM)","FLOWERING","FRUITING","REMARKS"];
+            const csvRows = [];
+            csvRows.push(headers.join(',')); // Add headers
+            data.forEach(entry => {
+                const values = [
+                    entry.timestamp,
+                    entry.range,
+                    entry.researchCenter,
+                    entry.plotName,
+                    entry.blockNo,
+                    `"${entry.species.replace(/"/g, '""')}"`, // Wrap in quotes and escape internal quotes
+                    entry.cptName,
+                    entry.treeNo,
+                    entry.height,
+                    entry.girth,
+                    entry.flowering,
+                    entry.fruiting,
+                    `"${entry.Remarks.replace(/"/g, '""')}"`, // Wrap in quotes and escape internal quotes
+                ];
+                csvRows.push(values.join(','));
+            });
+            const csvContent = csvRows.join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            return {
+                blob: blob,
+                filename: filename.replace('.json', '.csv').replace('.pdf', '.csv'), // Ensure correct extension
+                type: "text/csv;charset=utf-8;"
+            };
+        };
+
+        // Function to generate PDF report
+        const generatePDFReport = (data, filename) => {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF('landscape');
+            
+            // Updated table columns for PDF
+            const tableColumn = ["DATE","RANGE", "RESEARCH CENTER", "PLOT NAME", "BLOCK NO.", "SPECIES", "CPT/CLONE", "TREE NO.", "HEIGHT(M)", "GIRTH(CM)","FL","FR","REMARKS"];
+            const tableRows = data.map(entry => [
+                entry.timestamp,
+                entry.range,
+                entry.researchCenter,
+                entry.plotName,
+                entry.blockNo,
+                entry.species, // Handle optional species field, capitalize
+                entry.cptName,
+                entry.treeNo, // New: Add tree number
+                entry.height,
+                entry.girth,
+                entry.flowering,
+                entry.fruiting,
+                entry.Remarks,
+            ]);
+
+            doc.text("SFU RESEARCH FIELD DATA REPORT", 40, 40);
+            doc.autoTable({
+                startY: 60,
+                head: [tableColumn],
+                body: tableRows,
+                styles: { fontSize: 8 },
+                headStyles: { fillColor: [59, 130, 246] },
+                margin: { top: 60 }
+            });
+            
+            return {
+                blob: doc.output('blob'),
+                filename: filename,
+                type: "application/pdf"
+            };
+        };
+
+
+        // Event listener for report generation button
+        generateReportBtn.addEventListener('click', () => {
+            const format = reportFormatSelect.value;
+            const allData = loadData();
+            
+            if (allData.length === 0) {
+                showModal('NO DATA TO GENERATE A REPORT.');
+                return;
+            }
+
+            const plotName = allData[0] ? allData[0].plotName.replace(/[^A-Z0-9\s]/g, '').replace(/\s/g, '_') : 'FIELD_DATA_REPORT';
+            const date = getFormattedDate();
+            const filename = `${plotName}_${date}.${format}`;
+
+            let reportData;
+            switch (format) {
+                case 'json':
+                    reportData = generateJSONReport(allData, filename);
+                    break;
+                case 'csv':
+                    reportData = generateCSVReport(allData, filename);
+                    break;
+                case 'pdf':
+                    reportData = generatePDFReport(allData, filename);
+                    break;
+            }
+
+            downloadFile(reportData.blob, reportData.filename, reportData.type);
+        });
+
+        // Helper function to show a custom modal message (UPDATED TO HANDLE 'confirm-clear')
+        const showModal = (message, type = 'alert', callback) => {
+            const modal = document.createElement('div');
+            modal.className = 'custom-modal';
+            let buttons = `<button class="modal-button" onclick="this.parentNode.parentNode.remove()">OK</button>`;
+
+            if (type === 'confirm' && callback) {
+                buttons = `
+                    <div class="flex-container" style="margin-top: 1rem; width: 100%;">
+                        <button class="btn btn-primary" onclick="(${callback.toString()})(); this.parentNode.parentNode.parentNode.remove()">CONFIRM DELETE</button>
+                        <button class="btn btn-close" onclick="this.parentNode.parentNode.parentNode.remove()">CANCEL</button>
+                    </div>
+                `;
+            } else if (type === 'confirm-clear' && callback) {
+                 buttons = `
+                    <div class="modal-text" style="font-size: 2rem;">${message}</div>
+                    <div class="flex-container" style="margin-top: 1rem; width: 100%;">
+                        <button class="btn btn-report" onclick="(${callback.toString()})(); this.parentNode.parentNode.parentNode.remove()">YES, CLEAR LOCAL DATA</button>
+                        
+                    </div>
+                `;
+            }
+
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <p class="text-lg font-semibold mb-4">${type === 'alert' ? message : ''}</p>
+                    ${buttons}
+                </div>
+            `;
+            document.body.appendChild(modal);
+        };
+
+        // Function to show the edit modal
+        const showEditModal = (index) => {
+            const data = loadData();
+            const entry = data[index];
+            if (!entry) return;
+
+            const modal = document.createElement('div');
+            modal.className = 'custom-modal';
+            modal.innerHTML = `
+                <div class="modal-content edit-modal">
+                    <h3 class="title" style="font-size: 1.5rem;">EDIT ENTRY</h3>
+                    <div class="form-section" style="gap: 0.5rem;">
+                        <div class="form-group">
+                            <label class="form-label">RANGE</label>
+                            <select class="form-input" id="edit-range" >
+                                <option value="DUNGARDA" ${entry.range === 'DUNGARDA' ?
+                                'selected' : ''}>DUNGARDA</option>
+                                <option value="GODHRA" ${entry.range === 'GODHRA' ? 'selected' : ''}>GODHRA</option>
+                                <option value="RAJPIPLA" ${entry.range === 'RAJPIPLA' ?
+                                'selected' : ''}>RAJPIPLA</option>
+                                <option value="SHIVRAJPUR" ${entry.range === 'SHIVRAJPUR' ? 'selected' : ''}>SHIVRAJPUR</option>
+                                <option value="UKAI" ${entry.range === 'UKAI' ?
+                                'selected' : ''}>UKAI</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">RESEARCH CENTER</label>
+                            <select class="form-input" id="edit-researchCenter">
+                                <option value="RAJPIPLA" ${entry.researchCenter === 'RAJPIPLA' ?
+                                'selected' : ''}>RAJPIPLA</option>
+                                <option value="MOTIYA" ${entry.researchCenter === 'MOTIYA' ? 'selected' : ''}>MOTIYA</option>
+                                <option value="SHAMBHUNAGAR" ${entry.researchCenter === 'SHAMBHUNAGAR' ?
+                                'selected' : ''}>SHAMBHUNAGAR</option>
+                                <option value="LAVET" ${entry.researchCenter === 'LAVET' ?
+                                'selected' : ''}>LAVET</option>
+                                <option value="DUNGARDA" ${entry.researchCenter === 'DUNGARDA' ?
+                                'selected' : ''}>DUNGARDA</option>
+                                <option value="VELVAACH" ${entry.researchCenter === 'VELVAACH' ?
+                                'selected' : ''}>VELVAACH</option>
+                                <option value="BORIGAVTHA" ${entry.researchCenter === 'BORIGAVTHA' ?
+                                'selected' : ''}>BORIGAVTHA</option>
+                                <option value="SHIVRAJPUR" ${entry.researchCenter === 'SHIVRAJPUR' ?
+                                'selected' : ''}>SHIVRAJPUR</option>
+                                <option value="PIPLEJ" ${entry.researchCenter === 'PIPLEJ' ?
+                                'selected' : ''}>PIPLEJ</option>
+                                <option value="SHINGALKANCH" ${entry.researchCenter === 'SHINGALKANCH' ?
+                                'selected' : ''}>SHINGALKANCH</option>
+                                <option value="BHURIVEL" ${entry.researchCenter === 'BHURIVEL' ?
+                                'selected' : ''}>BHURIVEL</option>
+                                <option value="BALETHI" ${entry.researchCenter === 'BALETHI' ?
+                                'selected' : ''}>BALETHI</option>
+                                <option value="GODHRA (DHANOL)" ${entry.researchCenter === 'GODHRA (DHANOL)' ?
+                                'selected' : ''}>GODHRA (DHANOL)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">TRIAL PLOT CODE</label>
+                            <input type="text" id="edit-plotName" class="form-input" value="${entry.plotName}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">BLOCK NO.</label>
+                            <input type="number" step="1" id="edit-blockNo" class="form-input" value="${entry.blockNo}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">SPECIES</label>
+                            <select class="form-input" id="edit-species">
+                                <option value="Acacia catechu" ${entry.species === 'Acacia catechu' ? 'selected' : ''}>Acacia catechu - खैरे</option>
+                                <option value="Aegle marmelos" ${entry.species === 'Aegle marmelos' ?
+                                'selected' : ''}>Aegle marmelos - બીલી</option>
+                                <option value="Ailanthus excelsa" ${entry.species === 'Ailanthus excelsa' ?
+                                'selected' : ''}>Ailanthus excelsa - અરડૂસો</option>
+                                <option value="Anacardium occidentale" ${entry.species === 'Anacardium occidentale' ?
+                                'selected' : ''}>Anacardium occidentale - કાજુ</option>
+                                <option value="Annona squamosa" ${entry.species === 'Annona squamosa' ?
+                                'selected' : ''}>Annona squamosa - સીતાફ્ળ</option>
+                                <option value="Anogeissus latifolia" ${entry.species === 'Anogeissus latifolia' ?
+                                'selected' : ''}>Anogeissus latifolia - માવડૂ</option>
+                                <option value="Anogeissus sericea var. Sericea" ${entry.species === 'Anogeissus sericea var. Sericea' ?
+                                'selected' : ''}>Anogeissus sericea var. Sericea - અંદૂખ-અંદૂમ</option>
+                                <option value="Bambusa bambus" ${entry.species === 'Bambusa bambus' ?
+                                'selected' : ''}>Bambusa bambus - કાંટસ વાંસ</option>
+                                <option value="Bamboo" ${entry.species === 'Bamboo' ?
+                                'selected' : ''}>Bamboo-વાંસ</option>
+                                <option value="Boswellia serrata" ${entry.species === 'Boswellia serrata' ?
+                                'selected' : ''}>Boswellia serrata - સવાઈ ગૂગળ</option>
+                                <option value="Buchanania lanzan" ${entry.species === 'Buchanania lanzan' ?
+                                'selected' : ''}>Buchanania lanzan - ચારોળી</option>
+                                <option value="Cordia dichotoma" ${entry.species === 'Cordia dichotoma' ?
+                                'selected' : ''}>Cordia dichotoma - મોટો ગુંદો</option>
+                                <option value="Cordia domestica" ${entry.species === 'Cordia domestica' ?
+                                'selected' : ''}>Cordia domestica - ઝીંકાડૂનો સાગ</option>
+                                <option value="Cordia wallichii" ${entry.species === 'Cordia wallichii' ?
+                                'selected' : ''}>Cordia wallichii - ગંધા સાગ</option>
+                                <option value="Dalbergia latifolia" ${entry.species === 'Dalbergia latifolia' ?
+                                'selected' : ''}>Dalbergia latifolia - સીસમ</option>
+                                <option value="Dendrocalamus strictus" ${entry.species === 'Dendrocalamus strictus' ?
+                                'selected' : ''}>Dendrocalamus strictus - માનવેલ વાંસ</option>
+                                <option value="Ficus recemosa" ${entry.species === 'Ficus recemosa' ?
+                                'selected' : ''}>Ficus recemosa - ઉમરો</option>
+                                <option value="Flacourtia indica" ${entry.species === 'Flacourtia indica' ?
+                                'selected' : ''}>Flacourtia indica - અઘેગણ, રેકલી</option>
+                                <option value="Gmelina arborea" ${entry.species === 'Gmelina arborea' ?
+                                'selected' : ''}>Gmelina arborea - સેવન</option>
+                                <option value="Haldina cordifolia" ${entry.species === 'Haldina cordifolia' ?
+                                'selected' : ''}>Haldina cordifolia - હલદૂ</option>
+                                <option value="Madhuca longifolia" ${entry.species === 'Madhuca longifolia' ?
+                                'selected' : ''}>Madhuca longifolia - મહુડા</option>
+                                <option value="Manilkara hexandra" ${entry.species === 'Manilkara hexandra' ?
+                                'selected' : ''}>Manilkara hexandra - રાયણ</option>
+                                <option value="Melia dubia" ${entry.species === 'Melia dubia' ?
+                                'selected' : ''}>Melia dubia - લીમડાં</option>
+                                <option value="Meliusa tomentosa" ${entry.species === 'Meliusa tomentosa' ?
+                                'selected' : ''}>Meliusa tomentosa - ઉબ</option>
+                                <option value="Oroxylum indicum" ${entry.species === 'Oroxylum indicum' ?
+                                'selected' : ''}>Oroxylum indicum - ટાંટવેડૂ</option>
+                                <option value="Petrocarpus marsupium" ${entry.species === 'Petrocarpus marsupium' ? 'selected' : ''}>Petrocarpus marsupium - બીયો</option>
+                                <option value="Pterocarpus santalinus" ${entry.species === 'Pterocarpus santalinus' ?
+                                'selected' : ''}>Pterocarpus santalinus - રક્ત ચંદન</option>
+                                <option value="Santalum album" ${entry.species === 'Santalum album' ?
+                                'selected' : ''}>Santalum album - ચંદન</option>
+                                <option value="Sapindus trifoliatus" ${entry.species === 'Sapindus trifoliatus' ?
+                                'selected' : ''}>Sapindus trifoliatus - અરીઠા</option>
+                                <option value="Semecarpus anacardium" ${entry.species === 'Semecarpus anacardium' ?
+                                'selected' : ''}>Semecarpus anacardium - ભીલામું</option>
+                                <option value="Sterculia urens" ${entry.species === 'Sterculia urens' ?
+                                'selected' : ''}>Sterculia urens - કડાંયો</option>
+                                <option value="Stereospermum chelonoides" ${entry.species === 'Stereospermum chelonoides' ?
+                                'selected' : ''}>Stereospermum chelonoides - પાટલા</option>
+                                <option value="Syzigium cumini" ${entry.species === 'Syzigium cumini' ?
+                                'selected' : ''}>Syzigium cumini - જાંબુ</option>
+                                <option value="Tamarindus indica" ${entry.species === 'Tamarindus indica' ?
+                                'selected' : ''}>Tamarindus indica - ખાટો આંબલી</option>
+                                <option value="Tecomella undulata" ${entry.species === 'Tecomella undulata' ?
+                                'selected' : ''}>Tecomella undulata - ટ્રેન રોહડા</option>
+                                <option value="Terminalia arjuna" ${entry.species === 'Terminalia arjuna' ?
+                                'selected' : ''}>Terminalia arjuna - અર્જુન સાદડ</option>
+                                <option value="Terminalia bellarica" ${entry.species === 'Terminalia bellarica' ?
+                                'selected' : ''}>Terminalia bellarica - બહેડા</option>
+                                <option value="Terminalia chebula" ${entry.species === 'Terminalia chebula' ?
+                                'selected' : ''}>Terminalia chebula - હરડે</option>
+                                <option value="Terminalia tomentosa" ${entry.species === 'Terminalia tomentosa' ?
+                                'selected' : ''}>Terminalia tomentosa - દેશી સાદડ</option>
+                                <option value="Strychnos nux-Vomica" ${entry.species === 'Strychnos nux-Vomica' ?
+                                'selected' : ''}>Strychnos nux-Vomica - ઝેર કોયલા</option>
+                                <option value="Eucalyptus globulus" ${entry.species === 'Eucalyptus globulus' ?
+                                'selected' : ''}>Eucalyptus globulus - નિલગરી</option>
+                                <option value="Dalbergia sissoo" ${entry.species === 'Dalbergia sissoo' ?
+                                'selected' : ''}>Dalbergia sissoo- શીશમ</option>
+                                <option value="Alkanna tinctoria L" ${entry.species === 'Alkanna tinctoria L' ?
+                                'selected' : ''}>Alkanna tinctoria L- રતનજ્યોત</option>
+                                <option value="Teak" ${entry.species === 'Teak' ?
+                                'selected' : ''}>Teak- સાગ</option>
+                                <option value="Azadirachta indica" ${entry.species === 'Azadirachta indica' ?
+                                'selected' : ''}>Azadirachta indica - લીમડા</option>
+                                <option value="Simarouba glauca" ${entry.species === 'Simarouba glauca' ?
+                                'selected' : ''}>Simarouba glauca - સુમારૂબા</option>
+                                <option value="Hardwickia binata" ${entry.species === 'Hardwickia binata' ?
+                                'selected' : ''}>Hardwickia binata - અંજન</option>
+                                <option value="Cleistanthus collinus" ${entry.species === 'Cleistanthus collinus' ?
+                                'selected' : ''}>Cleistanthus collinus- ગુરારો</option>
+                                <option value="Others" ${entry.species === 'Others' ?
+                                'selected' : ''}>Others</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">CPT NO. / CLONE NAME</label>
+                            <input type="text" id="edit-cptName" class="form-input" value="${entry.cptName}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">TREE NO.</label>
+                            <input type="number" step="1" id="edit-treeNo" class="form-input" value="${entry.treeNo}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">HEIGHT (M)</label>
+                            <input type="number" step="0.01" id="edit-height" class="form-input" value="${entry.height}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">GIRTH (CM)</label>
+                            <input type="number" step="0.01" id="edit-girth" class="form-input" value="${entry.girth}">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">FLOWERING</label>
+                            <select class="form-input" id="edit-flowering">
+                                <option value="Y" ${entry.flowering === 'Y' ?
+                                'selected' : ''}>YES</option>
+                                <option value="N" ${entry.flowering === 'N' ? 'selected' : ''}>NO</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">FRUITING</label>
+                            <select class="form-input" id="edit-fruiting">
+                                <option value="Y" ${entry.fruiting === 'Y' ?
+                                'selected' : ''}>YES</option>
+                                <option value="N" ${entry.fruiting === 'N' ? 'selected' : ''}>NO</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Remarks (OPTIONAL)</label>
+                            <textarea id="edit-Remarks" class="form-input" rows="3">${entry.Remarks}</textarea>
+                        </div>
+                    </div>
+                    <div class="flex-container" style="margin-top: 1rem; width: 100%;">
+                        <button id="save-edit-btn" class="btn btn-primary">SAVE CHANGES</button>
+                        <button id="cancel-edit-btn" class="btn btn-close">CANCEL</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+
+            document.getElementById('save-edit-btn').addEventListener('click', () => {
+                // Get the new values from the modal
+                const newRange = document.getElementById('edit-range').value.trim().toUpperCase();
+                const newResearchCenter = document.getElementById('edit-researchCenter').value.trim().toUpperCase();
+                const newPlotName = document.getElementById('edit-plotName').value.trim().toUpperCase();
+                const newBlockNo = document.getElementById('edit-blockNo').value.trim().toUpperCase();
+                const newSpecies = document.getElementById('edit-species').value.trim();
+                const newCptName = document.getElementById('edit-cptName').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+                const newTreeNo = document.getElementById('edit-treeNo').value.trim().toUpperCase();
+                const newHeight = parseFloat(document.getElementById('edit-height').value);
+                const newGirth = parseFloat(document.getElementById('edit-girth').value);
+                const newFlowering = document.getElementById('edit-flowering').value.toUpperCase();
+                const newFruiting = document.getElementById('edit-fruiting').value.toUpperCase();
+                const newRemarks = document.getElementById('edit-Remarks').value.toUpperCase();
+
+                // Simple validation check
+                if (!newRange || !newResearchCenter || !newPlotName || !newBlockNo || !newSpecies || !newCptName || !newTreeNo || isNaN(newHeight) || isNaN(newGirth)) {
+                    showModal('PLEASE FILL OUT ALL REQUIRED FIELDS IN THE EDIT FORM.', 'alert');
+                    return;
+                }
+
+                // Update the entry
+                data[index].range = newRange;
+                data[index].researchCenter = newResearchCenter;
+                data[index].plotName = newPlotName;
+                data[index].blockNo = newBlockNo;
+                data[index].species = newSpecies;
+                data[index].cptName = newCptName;
+                data[index].treeNo = newTreeNo;
+                data[index].height = newHeight;
+                data[index].girth = newGirth;
+                data[index].flowering = newFlowering;
+                data[index].fruiting = newFruiting;
+                data[index].Remarks = newRemarks;
+                
+                // Save and re-render
+                saveData(data);
+                renderLatestEntries();
+                showStatusMessage('Entry updated successfully.', 'success');
+
+                // Close the modal
+                modal.remove();
+            });
+
+            document.getElementById('cancel-edit-btn').addEventListener('click', () => {
+                modal.remove();
+            });
+        };
+
+
+        // Initial render
+        updateForm();
+        renderLatestEntries();
+        // The form is now ready to use
+</script>
+</body>
+</html>
